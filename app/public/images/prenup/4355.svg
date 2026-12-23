@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 996" width="1600" height="996" role="img" aria-label="Photo placeholder 9">
+<rect width="1600" height="996" fill="#FBF7EE"/>
+<rect x="64" y="40" width="1472" height="916" fill="none" stroke="#E8DCC8" stroke-width="10"/>
+<circle cx="800" cy="438" r="129" fill="none" stroke="#A3A880" stroke-width="8"/>
+<path d="M576 618 L752 498 L880 578 L976 518 L1056 618 Z" fill="#A3A880" opacity="0.55"/>
+<text x="800" y="797" text-anchor="middle" font-family="Georgia, serif" font-size="60" fill="#656B2F">Photo placeholder 9</text>
+<text x="800" y="867" text-anchor="middle" font-family="Georgia, serif" font-size="35" fill="#656B2F" opacity="0.7">Sample image</text>
+</svg>

@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Couple names use Alex Brush (SIL Open Font License), loaded with next/font
+ * in layout.tsx. See `font-couple` in tailwind.config.ts.
+ */
+
+@layer base {
+  /*
+   * Invitation palette (RGB channels, so Tailwind opacity modifiers work).
+   * Default = the white invitation pages: olive text, sage accents.
+   *   cream   page background        ink    main text / dark buttons
+   *   surface card background        blush  borders and soft fills
+   *   gold    labels and rules      leaf   floral artwork
+   */
+  :root {
+    --romantic-cream: 255 255 255;
+    --romantic-surface: 255 255 255;
+    --romantic-ink: 101 107 47; /* olive #656B2F */
+    --romantic-blush: 143 165 138; /* sage #8FA58A */
+    --romantic-gold: 107 138 103; /* deeper sage, readable on white */
+    --romantic-leaf: 150 167 141; /* sage leaf art, from the invitation */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /*
+   * Chrome only (Firefox is excluded: it supports -moz-appearance, Chrome
+   * doesn't). Reserve the scrollbar's width even when a page doesn't scroll,
+   * so switching between short and long pages doesn't shift the layout.
+   * Where there's no scrollbar, the reserved gutter shows the root
+   * background, which is matched to the page below.
+   */
+  @supports not (-moz-appearance: none) {
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    /* Olive pages: paint the gutter olive instead of white so it's invisible. */
+    html:has(main > .theme-olive) {
+      background-color: #656b2f;
+    }
+  }
+
+  body {
+    @apply bg-romantic-cream text-romantic-ink font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* The olive invitation pages: olive background, cream text, gold accents. */
+  .theme-olive {
+    --romantic-cream: 101 107 47; /* olive #656B2F */
+    --romantic-surface: 78 83 33; /* slightly deeper olive for cards */
+    --romantic-ink: 246 235 200; /* warm cream text */
+    --romantic-blush: 246 235 200;
+    --romantic-gold: 240 180 64; /* gold leaf #F0B440 */
+    --romantic-leaf: 234 183 73; /* gold leaf art, from the invitation */
+    @apply bg-romantic-cream text-romantic-ink;
+  }
+
+  /* The white invitation pages, used by floating navs so they blend into white sections. */
+  .theme-light {
+    --romantic-cream: 255 255 255;
+    --romantic-surface: 255 255 255;
+    --romantic-ink: 101 107 47; /* olive #656B2F */
+    --romantic-blush: 143 165 138; /* sage #8FA58A */
+    --romantic-gold: 107 138 103;
+    --romantic-leaf: 150 167 141;
+    @apply bg-romantic-cream text-romantic-ink;
+  }
+}
+
+@layer utilities {
+  .pt-safe-top {
+    padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  }
+}

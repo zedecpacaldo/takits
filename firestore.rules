@@ -1,0 +1,75 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper: Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper: Check if user is a super admin
+    function isSuperAdmin() {
+      return isAuthenticated() 
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    
+    // Helper: Check if user is an owner of the wedding
+    function isWeddingOwner(weddingId) {
+      let wedding = get(/databases/$(database)/documents/weddings/$(weddingId));
+      return isAuthenticated() && request.auth.uid in wedding.data.ownerUids;
+    }
+    
+    // Super admins collection - only readable by authenticated users checking their own status
+    match /admins/{adminId} {
+      // Users can only read their own admin document (to check if they're a super admin)
+      allow read: if isAuthenticated() && request.auth.uid == adminId;
+      // Write operations require Admin SDK (Cloud Functions or scripts)
+      allow write: if false;
+    }
+    
+    // Weddings collection
+    match /weddings/{weddingId} {
+      // Public read for wedding details (needed for public pages)
+      allow read: if true;
+      
+      // Super admins can update any wedding; owners can update their own (except slug/ownerUids)
+      allow update: if isSuperAdmin()
+        || (isWeddingOwner(weddingId)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['slug', 'ownerUids']));
+      
+      // The wedding document is created and removed with the Admin SDK only
+      allow create, delete: if false;
+      
+      // Invites subcollection - managed via Cloud Functions only
+      // Guests cannot list all invites; they search via Cloud Function
+      match /invites/{inviteId} {
+        // Only admins/owners can read individual invites directly
+        // Guests search via searchInvites Cloud Function which returns only matches
+        allow read: if isSuperAdmin() || isWeddingOwner(weddingId);
+        
+        // All write operations go through Cloud Functions
+        allow create, update, delete: if false;
+      }
+      
+      // RSVPs subcollection
+      match /rsvps/{rsvpId} {
+        // Super admins or owners can read all RSVPs
+        allow read: if isSuperAdmin() || isWeddingOwner(weddingId);
+        
+        // Client RSVP creation disabled - all new RSVPs go through
+        // submitInviteRsvp Cloud Function (uses Admin SDK)
+        allow create: if false;
+        
+        // Super admins or owners can update/delete RSVPs
+        allow update: if isSuperAdmin() || isWeddingOwner(weddingId);
+        allow delete: if isSuperAdmin() || isWeddingOwner(weddingId);
+      }
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

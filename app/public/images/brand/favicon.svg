@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A and J monogram">
+<rect width="512" height="512" rx="112" fill="#F6EBC8"/>
+<circle cx="256" cy="256" r="200" fill="none" stroke="#656B2F" stroke-width="10"/>
+<text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="170" font-weight="bold" fill="#656B2F">AJ</text>
+</svg>

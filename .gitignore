@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+app/out/
+app/.next/
+functions/lib/
+scripts/dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+firestore-debug.log
+pubsub-debug.log
+database-debug.log
+storage-debug.log
+
+# Service account keys
+**/serviceAccountKey*.json
+**/*.key.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Keep documented examples
+!.env.example
+!**/.env.example

@@ -1,0 +1,30 @@
+{
+  "name": "wedding-rsvp-functions",
+  "version": "1.0.0",
+  "description": "Cloud Functions for Wedding RSVP",
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "npm run build && node --test lib/email/escape.test.js lib/email/templates.test.js lib/email/reminders.test.js lib/email/mappers.test.js lib/email/send.test.js lib/email/validate.test.js lib/email/throttle.test.js lib/guest-name.test.js lib/contact-mask.test.js lib/sms/send.test.js lib/sms/templates.test.js",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^5.0.0",
+    "nodemailer": "^10.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^5.3.0"
+  },
+  "private": true
+}

@@ -1,0 +1,8 @@
+lib/
+node_modules/
+.env
+.env.local
+.env.*
+
+# Keep the documented example
+!.env.example

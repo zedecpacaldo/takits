@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 1152" width="864" height="1152" role="img" aria-label="Dress code illustration">
+<rect width="864" height="1152" fill="#FBF7EE"/>
+<rect x="35" y="46" width="795" height="1060" fill="none" stroke="#E8DCC8" stroke-width="5"/>
+<circle cx="432" cy="507" r="112" fill="none" stroke="#A3A880" stroke-width="4"/>
+<path d="M311 714 L406 576 L475 668 L527 599 L570 714 Z" fill="#A3A880" opacity="0.55"/>
+<text x="432" y="922" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="#656B2F">Dress code illustration</text>
+<text x="432" y="1002" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#656B2F" opacity="0.7">Placeholder</text>
+</svg>
