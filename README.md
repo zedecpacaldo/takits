@@ -144,10 +144,3 @@ Built by Zedec Pacaldo.
 ## License
 
 Licensed under the [MIT License](./LICENSE).
-
-
-
-
-
-
-
