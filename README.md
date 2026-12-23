@@ -1,13 +1,13 @@
-# Wedding RSVP Showcase
+# Event RSVP Platform
 
-An invite-only wedding website and RSVP app, built with Next.js and Firebase. Guests open the invitation, browse the details, and RSVP against a pre-planned invite list. The couple manages invites, RSVPs, and admins from a dashboard. Guests receive branded confirmation emails, and confirmed guests get a reminder a week before the wedding.
+An invite-only event RSVP platform built with Next.js and Firebase (configured with a wedding theme). Guests open the invitation, browse the details, and RSVP against a pre-planned invite list. Organizers manage invites, RSVPs, and admins from a dashboard. Guests receive branded confirmation emails, and confirmed guests get a scheduled reminder a week before the event.
 
-> **Sample data only.** This is a sanitized showcase copy of a real project. All names (the fictional couple "Alex & Jamie"), dates, story details, entourage and sponsor lists, photos, illustrations, and payment details are fictional placeholders. The original couple's photos, payment QR codes, and personal details are not included.
+> **Demo data only.** All names (the fictional couple "Alex & Jamie"), dates, story details, entourage and sponsor lists, photos, illustrations, and payment details are sample placeholders.
 
 ## Features
 
 **Guest site**
-- Invitation cover with an animated splash, a photo-gallery screen, and background music support (disabled in this copy because no audio file is bundled)
+- Invitation cover with an animated splash, a photo-gallery screen, and background music support (add an audio file to enable)
 - Home page with couple names, countdown cards, and an RSVP call to action
 - Details page: when and where, entourage, dress code with color swatches, and "good to know" notes
 - Our Story timeline and a gift page with placeholder payment QR codes
@@ -63,7 +63,7 @@ This project was built with an agentic development workflow: design decisions we
 3. **Agent implementation.** An AI coding agent (Cursor Agent / Claude) implemented the plan. Many commits in the original project carry agent co-author trailers.
 4. **Review and test.** I reviewed the generated code, ran the tests, checked the UI on mobile and desktop, and iterated with follow-up specs for fixes (for example hero viewport fit and RSVP padding cleanup).
 
-The specs and plans are included here, sanitized, as evidence of that workflow:
+The design specs and implementation plans are included here as part of that workflow:
 
 | Spec | Plan |
 |---|---|
@@ -79,7 +79,7 @@ The specs and plans are included here, sanitized, as evidence of that workflow:
 app/          Next.js frontend (guest pages, admin dashboard, components)
 functions/    Cloud Functions: RSVP, invites, emails, reminders, SMS, admin
 scripts/      Admin scripts (owners, super admins, invite roles)
-docs/         Sanitized specs and implementation plans
+docs/         Design specs and implementation plans
 firestore.rules
 firebase.json
 ```
@@ -131,7 +131,7 @@ firebase deploy --only functions
 firebase deploy --only hosting
 ```
 
-## Placeholders in this copy
+## Sample assets
 
 - Gallery photos, story illustrations, dress-code illustrations, the floral accent, and payment QR codes are lightweight SVG placeholders.
 - The monogram is a generic "A & J" mark.
@@ -144,3 +144,10 @@ Built by Zedec Pacaldo.
 ## License
 
 Licensed under the [MIT License](./LICENSE).
+
+
+
+
+
+
+
