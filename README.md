@@ -1,6 +1,6 @@
-# Event RSVP Platform
+# Takits
 
-An invite-only event RSVP platform built with Next.js and Firebase (configured with a wedding theme). Guests open the invitation, browse the details, and RSVP against a pre-planned invite list. Organizers manage invites, RSVPs, and admins from a dashboard. Guests receive branded confirmation emails, and confirmed guests get a scheduled reminder a week before the event.
+**Takits** is an invite-only event RSVP platform built with Next.js and Firebase (configured with a wedding theme). Guests open the invitation, browse the details, and RSVP against a pre-planned invite list. Organizers manage invites, RSVPs, and admins from a dashboard. Guests receive branded confirmation emails, and confirmed guests get a scheduled reminder a week before the event.
 
 > **Demo data only.** All names (the fictional couple "Alex & Jamie"), dates, story details, entourage and sponsor lists, photos, illustrations, and payment details are sample placeholders.
 
